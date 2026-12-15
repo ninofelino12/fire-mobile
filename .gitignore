@@ -4,3 +4,5 @@ build.log
 *.log
 app.pid
 .vercel/
+.vercel
+.env*
