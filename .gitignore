@@ -1,0 +1,6 @@
+.env
+app
+build.log
+*.log
+app.pid
+.vercel/
