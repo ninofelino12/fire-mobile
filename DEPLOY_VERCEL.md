@@ -5,7 +5,7 @@ Proyek ini pakai Go Framework Preset Vercel. Vercel deteksi `go.mod` dan `main.g
 ## File
 
 - `main.go` — server HTTP. Sudah dengar di `PORT`.
-- `vercel.json` — `framework: go`, `maxDuration` 60 detik untuk `main.go`.
+- `vercel.json` — `framework: go`. Vercel deteksi server Go dari `go.mod` dan `main.go` di root.
 - `.vercelignore` — cegah `.env`, binary `app`, dan log ikut ter-upload.
 - `.env.example` — daftar env yang perlu diisi.
 
@@ -79,6 +79,6 @@ Catatan: API Firestore butuh kredensial asli. Dengan kredensial palsu, `/healthz
 
 ## Batas Vercel
 
-- Fungsi serverless punya batas waktu dan memori. `maxDuration` 60 detik di `vercel.json`.
+- Fungsi serverless punya batas waktu dan memori. Atur batas waktu di dashboard Project Vercel jika perlu.
 - Jangan commit `.env` atau file service account. `.gitignore` dan `.vercelignore` sudah cegah.
 - Jika build gagal soal versi Go, pastikan `go 1.26.0` di `go.mod` didukung runtime Vercel saat deploy. Turunkan versi di `go.mod` hanya jika build error menyebut versi tidak didukung.
