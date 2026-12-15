@@ -18,6 +18,7 @@ Buka Project > Settings > Environment Variables. Tambah untuk Production (dan Pr
 | `FIREBASE_PROJECT_ID` | Project ID Firestore. Boleh kosong jika ada di service account JSON. |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Satu baris JSON service account. Ambil dari Firebase Console > Project settings > Service accounts > Generate new private key. Tempel sebagai **satu baris**. |
 | `APP_NAME` | Nama aplikasi. Contoh: `Firestore Viewer (Go)` |
+| `NEON_DATABASE_URL` | Opsional. Connection string Neon (`?sslmode=require`) untuk `/api/sync` ke skema `logger`. File `.env` lokal **tidak** ikut ke Vercel — tambah manual di Project Settings, lalu redeploy. Tanpa env ini viewer tetap jalan, `/api/sync` balas 503. |
 | `DISCORD_WEBHOOK_URL` | Opsional. Di Vercel notifikasi start tidak dikirim agar tidak spam saat instance serverless start/stop. |
 
 Jangan set `PORT` di Vercel. Vercel atur `PORT` sendiri.
@@ -53,6 +54,7 @@ Redeploy setelah ubah env: Deployments > Redeploy, atau push commit baru.
 - `/mobile` — halaman HP. Hanya koleksi `reports`, tampil kartu.
 - `/api/mobile/reports` — data HP. Hanya `reports`. Boleh `?limit=` maks 500.
 - `/api/collections`, `/api/documents?collection=...` — data desktop.
+- `/api/sync?collection=...&limit=...` — sync Firestore ke Neon skema `logger` (GET/POST, upsert per ID dokumen, skema/tabel dibuat otomatis). Tombol **Sync ke Neon** di `/` memanggilnya.
 - `/healthz` — cek sehat, balas `{"ok":true}`.
 
 ## Tes lokal
@@ -63,6 +65,7 @@ go build -o app .
 curl http://localhost:8080/healthz
 curl http://localhost:8080/mobile
 curl "http://localhost:8080/api/mobile/reports?limit=2"
+curl "http://localhost:8080/api/sync?collection=reports&limit=1"
 ```
 
 Tes jalur Vercel (tanpa `.env`, tanpa Discord):
